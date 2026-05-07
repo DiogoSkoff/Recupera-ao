@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal de Suporte Técnico e Diagnóstico</title>
+</head>
+
+<body>
+
+<header id="topo">
+    <h1>Portal Avançado de Suporte Técnico e Diagnóstico de Sistemas</h1>
+    <p>Sistema interno de abertura e análise de chamados técnicos</p>
+</header>
+
+<nav>
+    <h2>Navegação</h2>
+    <ul>
+        <li><a href="#diagnostico">Diagnóstico</a></li>
+        <li><a href="#chamados">Tabela de Chamados</a></li>
+        <li><a href="#documentacao">Documentação Técnica</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#midia">Multimídia</a></li>
+    </ul>
+
+    <p><a href="#topo">Voltar ao topo</a></p>
+
+    <h3>Links externos</h3>
+    <ul>
+        <li><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank">MDN HTML</a></li>
+        <li><a href="https://www.w3.org/TR/html52/" target="_blank">W3C HTML5</a></li>
+        <li><a href="https://datatracker.ietf.org/doc/html/rfc791" target="_blank">RFC 791 - IP</a></li>
+    </ul>
+</nav>
+
+<main>
+
+<section id="diagnostico">
+    <h2>Formulário de Diagnóstico Técnico</h2>
+
+    <form>
+        <fieldset>
+            <legend>Dados do Usuário</legend>
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="ip">Endereço IP:</label>
+            <input type="text" id="ip" name="ip"
+                   pattern="^(25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)$"
+                   required>
+
+            <label for="data">Data do problema:</label>
+            <input type="date" id="data" name="data" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Detalhes do Problema</legend>
+
+            <p>Prioridade:</p>
+            <label><input type="radio" name="prioridade" value="baixa">Baixa</label>
+            <label><input type="radio" name="prioridade" value="media">Média</label>
+            <label><input type="radio" name="prioridade" value="alta">Alta</label>
+
+            <label for="tipo">Tipo de problema:</label>
+            <select id="tipo" name="tipo">
+                <optgroup label="Rede">
+                    <option>Conexão lenta</option>
+                    <option>Sem internet</option>
+                </optgroup>
+                <optgroup label="Sistema">
+                    <option>Erro de login</option>
+                    <option>Travamento</option>
+                </optgroup>
+            </select>
+
+            <label for="erro">Descrição rápida:</label>
+            <input list="erros" id="erro" name="erro">
+
+            <datalist id="erros">
+                <option value="Timeout de conexão">
+                <option value="Erro 404">
+                <option value="Kernel panic">
+                <option value="Falha de autenticação">
+            </datalist>
+
+        </fieldset>
+    </form>
+</section>
+
+<section id="chamados">
+    <h2>Controle de Chamados</h2>
+
+    <table border="1">
+        <caption>Status dos chamados técnicos</caption>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Problema</th>
+                <th>Status</th>
+                <th>Responsável</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td rowspan="2">001</td>
+                <td>Sem internet</td>
+                <td>Em análise</td>
+                <td>Equipe Rede</td>
+            </tr>
+            <tr>
+                <td>Revisão de rota</td>
+                <td>Em progresso</td>
+                <td>Equipe Rede</td>
+            </tr>
+
+            <tr>
+                <td>002</td>
+                <td colspan="2">Erro crítico de sistema</td>
+                <td>Equipe Sistema</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="4">Total de chamados: 2 registros principais</td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+
+<section id="documentacao">
+    <h2>Documentação Técnica</h2>
+
+    <h3>Exemplo de comando de rede</h3>
+
+    <pre><code>ping 8.8.8.8 -t</code></pre>
+
+    <p>Atalho: pressione <kbd>Ctrl</kbd> + <kbd>C</kbd> para interromper o comando.</p>
+
+    <p>Saída esperada: <samp>Resposta de 8.8.8.8: bytes=32 tempo=20ms</samp></p>
+
+    <h3>Siglas técnicas</h3>
+
+    <ul>
+        <li><abbr title="Internet Protocol">IP</abbr></li>
+        <li><abbr title="Transmission Control Protocol">TCP</abbr></li>
+        <li><abbr title="Domain Name System">DNS</abbr></li>
+        <li><abbr title="HyperText Transfer Protocol">HTTP</abbr></li>
+        <li><abbr title="Virtual Private Network">VPN</abbr></li>
+    </ul>
+</section>
+
+<section id="faq">
+    <h2>FAQ Técnico</h2>
+
+    <details>
+        <summary>O sistema não conecta à rede</summary>
+        Verifique cabos, roteador e configuração de IP.
+    </details>
+
+    <details>
+        <summary>Erro de autenticação</summary>
+        Confirme usuário e senha no servidor.
+    </details>
+
+    <details>
+        <summary>Sistema muito lento</summary>
+        Verifique uso de CPU e memória.
+    </details>
+</section>
+
+<section id="midia">
+    <h2>Monitoramento do Sistema</h2>
+
+    <figure>
+        <img src="https://via.placeholder.com/400" alt="Painel de monitoramento de servidores com gráficos de uso">
+        <figcaption>Dashboard de monitoramento em tempo real</figcaption>
+    </figure>
+
+    <p>Uso de CPU:</p>
+    <meter value="0.7">70%</meter>
+
+    <p>Progresso de atendimento:</p>
+    <progress value="60" max="100"></progress>
+
+    <p><mark>Alerta crítico:</mark> Pico de latência detectado no servidor principal.</p>
+</section>
+
+</main>
+
+<aside>
+    <h2>Informações do Sistema</h2>
+    <p>Este portal simula um ambiente de suporte técnico corporativo para fins educacionais.</p>
+</aside>
+
+<footer>
+    <p>Desenvolvido para disciplina de Informática Técnica</p>
+    <p><a href="#topo">Voltar ao topo</a></p>
+</footer>
+
+</body>
+</html>
